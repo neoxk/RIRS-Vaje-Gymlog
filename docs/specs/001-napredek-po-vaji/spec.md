@@ -2,7 +2,7 @@
 
 - Uporabniška zgodba: US-10 (F8)
 - Vloga: član
-- Stanje: osnutek (čaka na pregled)
+- Stanje: potrjeno
 
 ## Opis
 Kot član želim videti, kako se je skozi čas spreminjala moja najvišja teža pri izbrani vaji, da vidim svoj napredek.

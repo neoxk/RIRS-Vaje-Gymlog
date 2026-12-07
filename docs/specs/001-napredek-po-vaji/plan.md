@@ -56,7 +56,7 @@ Nova API točka `GET /api/napredek/:vajaId` z MongoDB agregacijo vrne najvišjo 
 - Agregacija brez indeksa preišče vse treninge člana; pri MVP količinah zanemarljivo. Če bi raslo, indeks `{ clanId: 1, 'zapisi.vajaId': 1 }` (sprememba modela → potrditev).
 
 ## Pregled načrta
-- _(čaka na pregled uporabnika)_
+- 2026-12-07: uporabnik je načrt pregledal in ga potrdil brez sprememb (obe odprti odločitvi – rekord čez vse treninge in ločena pot `/api/napredek` – ostaneta, kot sta predlagani).
 
 ## Odstopanja
 - _(med implementacijo)_
