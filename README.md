@@ -19,7 +19,7 @@ Implementirane so funkcionalnosti MVP (uporabniške zgodbe US-01 do US-08):
 - Vnos treninga s serijami (US-07)
 - Samodejno zaznavanje osebnih rekordov (US-08)
 
-Poleg MVP je implementirana tudi zgodovina treningov (US-09). Funkcionalnosti izven MVP še niso implementirane: napredek po vajah, komentarji trenerja, zaključek in urejanje načrta ter upravljanje uporabnikov in vaj za skrbnika.
+Poleg MVP sta implementirani tudi zgodovina treningov (US-09) in napredek po vaji (US-10, razvit z agentom, [specifikacija](docs/specs/001-napredek-po-vaji/spec.md)). Funkcionalnosti izven MVP še niso implementirane: komentarji trenerja, zaključek in urejanje načrta ter upravljanje uporabnikov in vaj za skrbnika.
 
 ## Tehnologije
 
@@ -91,7 +91,7 @@ Cevovod je v [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml). Spro�
 |---|---|
 | **lint** | ESLint za backend (`backend/eslint.config.js`) in frontend (`frontend/eslint.config.js`). Ob napaki job pade. |
 | **build** | Namesti odvisnosti (npm cache prek `actions/setup-node`), zgradi frontend (`vite build`) in pripravi produkcijski paket backenda. Oba paketa shrani kot artefakta `backend` in `frontend`. |
-| **test** | Zažene 29 testov (Vitest): 21 za API backenda na MongoDB (servis `mongo` v CI) in 8 za React komponente. Poročilo o pokritosti shrani kot artefakt `coverage`. |
+| **test** | Zažene 39 testov (Vitest): 27 za API backenda na MongoDB (servis `mongo` v CI) in 12 za React komponente. Poročilo o pokritosti shrani kot artefakt `coverage`. |
 | **deploy** | Samo ob pushu na `main` in samo, če so `lint`, `build` in `test` uspešni. V okolju `production` prenese artefakte iz joba build in jih z `railway up` namesti na Railway, nato preveri `/api/health`. |
 
 Namestitev na [Railway](https://railway.com) ima tri servise:

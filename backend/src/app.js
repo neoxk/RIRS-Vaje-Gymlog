@@ -7,6 +7,7 @@ const vajeRoutes = require('./routes/vaje');
 const nacrtiRoutes = require('./routes/nacrti');
 const claniRoutes = require('./routes/clani');
 const treningiRoutes = require('./routes/treningi');
+const napredekRoutes = require('./routes/napredek');
 
 function createApp() {
   const app = express();
@@ -38,6 +39,7 @@ function createApp() {
   app.use('/api/nacrti', nacrtiRoutes);
   app.use('/api/clani', claniRoutes);
   app.use('/api/treningi', treningiRoutes);
+  app.use('/api/napredek', napredekRoutes);
 
   return app;
 }
