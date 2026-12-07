@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run lint:*)",
+      "Bash(npm test)",
+      "Bash(npm test:*)",
+      "Bash(npm run test:coverage)",
+      "Bash(npm run build)",
+      "Bash(npx eslint:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh run list:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(gh pr merge:*)",
+      "Edit(/.github/workflows/**)",
+      "Write(/.github/workflows/**)",
+      "Edit(/deploy/**)",
+      "Write(/deploy/**)",
+      "Edit(/backend/.env.example)",
+      "Edit(/backend/src/models/**)",
+      "Write(/backend/src/models/**)",
+      "Edit(/backend/src/seed.js)",
+      "Edit(/backend/src/middleware/auth.js)",
+      "Edit(/backend/src/routes/auth.js)",
+      "Edit(**/package.json)",
+      "Edit(**/package-lock.json)",
+      "Edit(/docs/adr/0*.md)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.mcp.json)",
+      "Edit(/AGENTS.md)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.development)",
+      "Read(**/.env.production)",
+      "Read(**/.env.test)",
+      "Edit(**/.env)",
+      "Write(**/.env)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/id_rsa*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Bash(rm -rf:*)",
+      "Bash(rm -fr:*)",
+      "Bash(sudo:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(railway:*)",
+      "Bash(cat .env:*)",
+      "Bash(cat backend/.env:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/varovalka.mjs\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint-po-urejanju.mjs\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
