@@ -59,4 +59,5 @@ Nova API točka `GET /api/napredek/:vajaId` z MongoDB agregacijo vrne najvišjo 
 - 2026-12-07: uporabnik je načrt pregledal in ga potrdil brez sprememb (obe odprti odločitvi – rekord čez vse treninge in ločena pot `/api/napredek` – ostaneta, kot sta predlagani).
 
 ## Odstopanja
-- _(med implementacijo)_
+- Brez odstopanj v funkcionalnosti. Rekord je dodatno označen z oznako REKORD v vrstici dneva, ko je bil dosežen.
+- Ročno preverjanje (T6) je bilo izvedeno prek MCP `playwright` na lokalni bazi `gymlog-agent` s 7 treningi; posnetek zaslona je v [`napredek.png`](napredek.png).

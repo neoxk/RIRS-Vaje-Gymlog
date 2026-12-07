@@ -7,5 +7,5 @@ Vrstni red: backend → testi backenda → frontend → testi frontenda → doku
 - [x] **T3** Testi API – datoteke: `backend/tests/napredek.test.js` – SK: 2, 3, 4, 5, 6 – skill: `nova-api-tocka` – preverjanje: `cd backend && npm test`
 - [x] **T4** Stran Napredek (izbira vaje, rekord, tabela s stolpci, prazno stanje, napaka) in pot v `App.jsx` namesto placeholderja – datoteke: `frontend/src/pages/Napredek.jsx`, `frontend/src/App.jsx`, `frontend/src/index.css` – SK: 1, 3, 4 – skill: `nova-stran` – preverjanje: `cd frontend && npm run lint && npm run build`
 - [x] **T5** Testi strani – datoteke: `frontend/src/test/Napredek.test.jsx` – SK: 1, 2, 3, 4 – skill: `nova-stran` – preverjanje: `cd frontend && npm test`
-- [ ] **T6** Ročno preverjanje v brskalniku (seed, trening, stran Napredek) – MCP `playwright` ali brskalnik – SK: 1–4
-- [ ] **T7** Dokumentacija: README (stanje projekta, število testov), `docs/07-pregled-projekta.md` ne spreminjamo (posnetek ob prevzemu) – preverjanje: celoten nabor ukazov iz AGENTS.md
+- [x] **T6** Ročno preverjanje v brskalniku (seed, trening, stran Napredek) – MCP `playwright` ali brskalnik – SK: 1–4
+- [x] **T7** Dokumentacija: README (stanje projekta, število testov), `docs/07-pregled-projekta.md` ne spreminjamo (posnetek ob prevzemu) – preverjanje: celoten nabor ukazov iz AGENTS.md
