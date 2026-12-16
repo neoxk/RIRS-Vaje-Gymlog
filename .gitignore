@@ -22,3 +22,5 @@ coverage/
 
 # Urejevalniki
 .idea/
+# Lokalne nastavitve agenta
+.claude/settings.local.json

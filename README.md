@@ -111,6 +111,38 @@ cd frontend && npm test
 
 Z `npm run test:coverage` se ustvari še poročilo o pokritosti v mapi `coverage/`.
 
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **[Claude Code](https://claude.com/claude-code)**. Agent v repozitoriju najde navodila, kontekst, ponovljive postopke, senzorje (lint, testi, hooki) in dostop do zunanjih sistemov (MCP).
+
+### Zagon
+
+```
+npm install -g @anthropic-ai/claude-code     # enkrat
+export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)   # za GitHub MCP
+docker start gymlog-mongo 2>/dev/null || docker run -d --name gymlog-mongo -p 127.0.0.1:27017:27017 mongo:7
+cd backend && npm ci && cd ../frontend && npm ci && cd ..
+claude
+```
+
+Ob prvem zagonu Claude Code vpraša za odobritev MCP strežnikov iz `.mcp.json` (`github`, `playwright`) in pokaže hooke iz `.claude/settings.json`. Stanje MCP preverite z `/mcp`, skille pa s `/skills`. Za novo funkcionalnost je dovolj npr. »Razvij US-11 po specifikacijskem toku«; agent sam uporabi skill `specifikacija`.
+
+### Datoteke za agenta
+
+| Datoteka | Namen |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Glavna navodila: ukazi za namestitev, zagon, lint in teste, struktura, kdaj brati katero dokumentacijo, konvencije, pravilo »lint + testi pred oddajo«, zaščitene datoteke, varnostne omejitve. |
+| [`CLAUDE.md`](CLAUDE.md) | Samo `@AGENTS.md`, da Claude Code naloži skupna navodila. |
+| [`.claude/settings.json`](.claude/settings.json) | Dovoljenja (`allow`/`ask`/`deny`): prepoved branja `.env` in ključev, prepoved `rm -rf`, `git push --force`, `railway` …; potrditev za `git push`, `npm install`, urejanje workflowov, modelov, `deploy/`. Registrira hooke. |
+| [`.claude/hooks/varovalka.mjs`](.claude/hooks/varovalka.mjs) | PreToolUse hook: zavrne nevarne ukaze tudi v sestavljenih ukazih (`cd x && rm -rf y`). |
+| [`.claude/hooks/lint-po-urejanju.mjs`](.claude/hooks/lint-po-urejanju.mjs) | PostToolUse hook: po vsakem urejanju `.js`/`.jsx` zažene `eslint --fix` na tej datoteki, preostale napake vrne agentu. |
+| [`.claude/skills/`](.claude/skills/) | Skilli: `specifikacija` (spec → plan → tasks), `nova-api-tocka` (Express pot + supertest), `nova-stran` (React stran + Testing Library), `pisanje-adr` (predloga in skripta za številko). |
+| [`.mcp.json`](.mcp.json) | MCP strežnika `github` (PR-ji, CI; token iz `GITHUB_PERSONAL_ACCESS_TOKEN`) in `playwright` (preverjanje frontenda v brskalniku). V datoteki ni skrivnosti. |
+| [`docs/specs/`](docs/specs/) | Specifikacije funkcionalnosti, razvitih z agentom (`spec.md`, `plan.md`, `tasks.md`). |
+| [`docs/`](docs/), [`docs/adr/`](docs/adr/) | Obstoječa dokumentacija in arhitekturne odločitve, na katere se sklicuje `AGENTS.md`. |
+
+Lokalne nastavitve (npr. odobritev MCP strežnikov) gredo v `.claude/settings.local.json`, ki ni v repozitoriju.
+
 ## Dokumentacija
 
 Vsa dokumentacija je v mapi [docs/](docs/):
@@ -119,7 +151,7 @@ Vsa dokumentacija je v mapi [docs/](docs/):
 - [02 – Funkcionalnosti in obseg](docs/02-funkcionalnosti-in-obseg.md)
 - [03 – Podatkovni model](docs/03-podatkovni-model.md)
 - [04 – Arhitektura in tehnološki sklad](docs/04-arhitektura-in-tehnoloski-sklad.md)
-- [05 – Uporabniške zgodbe](docs/05-uporabniske-zgodbe.md)
+- [05 – Uporabniške zgodbe](docs/05-uporabni%C5%A1ke%20zgodbe.md)
 - [06 – Wireframes](docs/06-wireframes.md)
 - [07 – Pregled prevzetega projekta](docs/07-pregled-projekta.md)
 - [Arhitekturne odločitve (ADR)](docs/adr/)
@@ -134,6 +166,7 @@ backend/    Express API
 docs/       dokumentacija, wireframes, adr
 deploy/     Dockerfila in Caddyfile za namestitev na Railway
 .github/    workflow CI/CD
+AGENTS.md, CLAUDE.md, .claude/, .mcp.json   navodila in nastavitve za kodirnega agenta
 ```
 
 ## Razvojni proces
