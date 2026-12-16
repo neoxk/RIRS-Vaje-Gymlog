@@ -529,3 +529,15 @@ a.gumb-povezava,
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+.napredek-vrstica {
+  grid-template-columns: 1fr 1fr 2fr;
+}
+
+.stolpec {
+  display: block;
+  height: 10px;
+  min-width: 4px;
+  border-radius: 999px;
+  background: #f97316;
+}

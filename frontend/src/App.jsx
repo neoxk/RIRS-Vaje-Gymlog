@@ -8,6 +8,7 @@ import Nacrti from './pages/Nacrti.jsx'
 import NacrtForm from './pages/NacrtForm.jsx'
 import NovTrening from './pages/NovTrening.jsx'
 import Zgodovina from './pages/Zgodovina.jsx'
+import Napredek from './pages/Napredek.jsx'
 
 const MENIJI = {
   clan: [
@@ -32,7 +33,6 @@ const OZNAKE = { clan: 'član', trener: 'trener', admin: 'skrbnik' }
 
 // [pot, dovoljene vloge, naslov]; prave strani pridejo v naslednjih issuih
 const STRANI = [
-  ['/napredek', ['clan'], 'Napredek po vaji'],
   ['/clani', ['trener'], 'Člani'],
   ['/treningi-clanov', ['trener'], 'Treningi članov'],
   ['/uporabniki', ['admin'], 'Upravljanje uporabnikov'],
@@ -146,6 +146,14 @@ export default function App() {
             element={
               <ProtectedRoute vloge={['clan']}>
                 <Zgodovina />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/napredek"
+            element={
+              <ProtectedRoute vloge={['clan']}>
+                <Napredek />
               </ProtectedRoute>
             }
           />

@@ -85,4 +85,11 @@ Pokrij: uspešen prikaz, prazno stanje (dobesedno besedilo iz kriterijev), napak
 cd frontend && npm run lint && npm test && npm run build
 ```
 
-Če sta backend in frontend zagnana, stran preveri še v brskalniku prek MCP `playwright` (`http://localhost:5173`, prijava `clan@gymlog.si` / `Geslo123!`).
+Nato stran preveri še v pravi aplikaciji prek MCP `playwright`:
+
+1. Zaženi backend z lokalno bazo (glej AGENTS.md, ne uporabljaj `backend/.env`) in frontend (`npm run dev`).
+2. Testne podatke ustvari prek API-ja (npr. `POST /api/treningi` s piškotkom prijave), ne neposredno v bazi.
+3. `browser_navigate` na `http://localhost:5173/prijava`, prijava `clan@gymlog.si` / `Geslo123!` (oz. trener/admin).
+4. Elemente nasloviš s parametrom **`target`** (ref iz snapshota, npr. `e16`), ne `ref`. Snapshot je v `@playwright/mcp@0.0.86` shranjen v datoteko `page-*.yml` v izhodni mapi, odgovor vsebuje samo povezavo.
+5. Preveri sprejemne kriterije (`browser_wait_for` z besedilom), naredi `browser_take_screenshot` in preglej `browser_console_messages` z `level: 'error'`. Dve napaki 401 na `/api/auth/me` **pred** prijavo sta pričakovani.
+6. Na koncu ustavi oba strežnika.

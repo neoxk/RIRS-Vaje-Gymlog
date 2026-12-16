@@ -19,6 +19,9 @@ docker start gymlog-mongo 2>/dev/null || docker run -d --name gymlog-mongo -p 12
 | Pokritost | `npm run test:coverage` | `npm run test:coverage` |
 | Gradnja | – | `npm run build` |
 
+**`backend/.env` ne beri in ne zanašaj se nanj** – lahko kaže na oddaljeno bazo, `npm run seed` pa podatke izbriše. Za lokalni zagon podaj spremenljivke v ukazu (dotenv obstoječih ne prepiše):
+`MONGODB_URI=mongodb://127.0.0.1:27017/gymlog SESSION_SECRET=lokalno npm run seed` (enako za `node src/server.js`).
+
 Testni uporabniki po `npm run seed`: `clan@gymlog.si`, `trener@gymlog.si`, `admin@gymlog.si`, geslo `Geslo123!`.
 
 ## Struktura
@@ -97,4 +100,5 @@ Ne trdi, da je delo končano, če kateri od ukazov pade. Po urejanju `.js`/`.jsx
 ## MCP (`.mcp.json`)
 
 - `github` – GitHub MCP (PR-ji, pregled kode, CI). Token iz okoljske spremenljivke `GITHUB_PERSONAL_ACCESS_TOKEN`, npr. `export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)`.
-- `playwright` – brskalnik za preverjanje frontenda na `http://localhost:5173` (zaženi backend in frontend).
+- `playwright` – brskalnik za preverjanje frontenda na `http://localhost:5173` (zaženi backend in frontend). Navodila v skillu `nova-stran`.
+- Projektne MCP strežnike ob prvem zagonu odobri uporabnik (`/mcp`); agent jih ne odobri sam (npr. z `enabledMcpjsonServers`).
