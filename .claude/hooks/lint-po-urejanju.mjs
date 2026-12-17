@@ -1,5 +1,5 @@
-// PostToolUse hook za Edit/Write: na spremenjeni .js/.jsx/.mjs datoteki v backend/
-// ali frontend/ zažene `eslint --fix` z nastavitvami tistega dela projekta.
+// PostToolUse hook za Edit/Write: na spremenjeni .js/.jsx/.mjs/.ts datoteki v backend/, frontend/
+// ali mcp-server/ zažene `eslint --fix` z nastavitvami tistega dela projekta.
 // Če ostanejo napake, jih vrne agentu (izhodna koda 2), da jih takoj popravi.
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
@@ -14,11 +14,11 @@ try {
 
 const koren = process.env.CLAUDE_PROJECT_DIR || vhod.cwd || process.cwd()
 const datoteka = vhod?.tool_input?.file_path
-if (!datoteka || !/\.(js|jsx|mjs|cjs)$/.test(datoteka)) process.exit(0)
+if (!datoteka || !/\.(js|jsx|mjs|cjs|ts)$/.test(datoteka)) process.exit(0)
 
 const relativna = path.relative(koren, path.resolve(koren, datoteka))
 const del = relativna.split(path.sep)[0]
-if (!['backend', 'frontend'].includes(del)) process.exit(0)
+if (!['backend', 'frontend', 'mcp-server'].includes(del)) process.exit(0)
 
 const mapa = path.join(koren, del)
 const eslint = path.join(mapa, 'node_modules', '.bin', 'eslint')
