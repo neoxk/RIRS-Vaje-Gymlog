@@ -2,7 +2,7 @@
 
 - Uporabniška zgodba: US-12 (F10)
 - Vloga: trener
-- Stanje: osnutek
+- Stanje: potrjeno
 
 ## Opis
 Kot trener želim načrt zaključiti, ko ga član izpolni, da se ne uporablja več za nove treninge.

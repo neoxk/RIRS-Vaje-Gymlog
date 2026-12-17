@@ -39,7 +39,7 @@ Nova API točka `POST /api/nacrti/:id/zakljuci` prestavi aktiven načrt prijavlj
 - Nepovratnost: napačen klik zaključi načrt za vedno – zato potrditveno okno.
 
 ## Pregled načrta
-- (izpolni se po pregledu uporabnika)
+- 2026-12-17: uporabnik je načrt pregledal in potrdil brez sprememb. Potrdil je tudi, da se v CI doda job za `mcp-server` (ločen PR).
 
 ## Odstopanja
 - (med implementacijo)
