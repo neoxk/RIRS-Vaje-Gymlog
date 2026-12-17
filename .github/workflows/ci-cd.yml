@@ -133,9 +133,39 @@ jobs:
             frontend/coverage/
           if-no-files-found: warn
 
+  mcp-server:
+    name: mcp-server
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mcp-server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mcp-server/package-lock.json
+
+      - name: Namestitev odvisnosti
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Preverjanje tipov
+        run: npm run typecheck
+
+      - name: Testi
+        run: npm test
+
+      - name: Gradnja
+        run: npm run build
+
   deploy:
     name: deploy
-    needs: [lint, build, test]
+    needs: [lint, build, test, mcp-server]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:

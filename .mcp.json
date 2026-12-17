@@ -11,6 +11,16 @@
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "@playwright/mcp@0.0.86", "--headless", "--isolated"]
+    },
+    "gymlog": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp-server/dist/index.js"],
+      "env": {
+        "GYMLOG_API_URL": "${GYMLOG_API_URL:-http://localhost:3000}",
+        "GYMLOG_EMAIL": "${GYMLOG_EMAIL}",
+        "GYMLOG_GESLO": "${GYMLOG_GESLO}"
+      }
     }
   }
 }

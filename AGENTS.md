@@ -19,6 +19,8 @@ docker start gymlog-mongo 2>/dev/null || docker run -d --name gymlog-mongo -p 12
 | Pokritost | `npm run test:coverage` | `npm run test:coverage` |
 | Gradnja | – | `npm run build` |
 
+MCP strežnik (`cd mcp-server`, TypeScript): `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` (brez baze), `npm run build` (→ `dist/index.js`, ki ga zažene `.mcp.json`).
+
 **`backend/.env` ne beri in ne zanašaj se nanj** – lahko kaže na oddaljeno bazo, `npm run seed` pa podatke izbriše. Za lokalni zagon podaj spremenljivke v ukazu (dotenv obstoječih ne prepiše):
 `MONGODB_URI=mongodb://127.0.0.1:27017/gymlog SESSION_SECRET=lokalno npm run seed` (enako za `node src/server.js`).
 
@@ -38,6 +40,9 @@ frontend/src/pages/         strani (KnjiznicaVaj, Nacrti, NovTrening, Zgodovina 
 frontend/src/test/          Vitest + Testing Library, setup.js (odgovor() za mock fetch)
 docs/                       zasnova, obseg, podatkovni model, arhitektura, zgodbe, ADR
 docs/specs/NNN-ime/         specifikacije funkcionalnosti (spec.md, plan.md, tasks.md)
+mcp-server/src/streznik.ts  MCP orodja in viri nad REST API (agent kot trener)
+mcp-server/src/gymlog-api.ts  prijava agenta, piškotek seje, napake API
+mcp-server/test/            Vitest z InMemoryTransport in lažnim backendom
 deploy/, .github/workflows/ namestitev na Railway in CI/CD cevovod
 ```
 
@@ -55,7 +60,7 @@ deploy/, .github/workflows/ namestitev na Railway in CI/CD cevovod
 1. Specifikacija v `docs/specs/NNN-ime/spec.md` (skill `specifikacija`).
 2. Tehnični načrt `plan.md`. **Počakaj, da ga uporabnik pregleda**, preden začneš implementirati.
 3. Naloge `tasks.md`, nato implementacija nalogo za nalogo, vsaka s testi.
-4. Ponovljivi postopki so v skillih (`.claude/skills/`): `nova-api-tocka`, `nova-stran`, `pisanje-adr`, `specifikacija`.
+4. Ponovljivi postopki so v skillih (`.claude/skills/`): `nova-api-tocka`, `nova-stran`, `pisanje-adr`, `specifikacija`, `novo-mcp-orodje`.
 
 ## Konvencije
 
@@ -74,6 +79,7 @@ Vedno sam zaženi in počakaj na rezultat:
 ```
 cd backend && npm run lint && npm test
 cd frontend && npm run lint && npm test && npm run build
+cd mcp-server && npm run lint && npm run typecheck && npm test && npm run build   # če si spreminjal mcp-server ali API, ki ga kliče
 ```
 
 Ne trdi, da je delo končano, če kateri od ukazov pade. Po urejanju `.js`/`.jsx` datoteke hook samodejno zažene `eslint --fix` na tej datoteki; preostale napake popravi takoj.
@@ -101,4 +107,5 @@ Ne trdi, da je delo končano, če kateri od ukazov pade. Po urejanju `.js`/`.jsx
 
 - `github` – GitHub MCP (PR-ji, pregled kode, CI). Token iz okoljske spremenljivke `GITHUB_PERSONAL_ACCESS_TOKEN`, npr. `export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)`.
 - `playwright` – brskalnik za preverjanje frontenda na `http://localhost:5173` (zaženi backend in frontend). Navodila v skillu `nova-stran`.
+- `gymlog` – lastni MCP strežnik (`mcp-server/`), prek katerega agent **uporablja** aplikacijo: vaje, člani, sestavljanje, dodelitev in zaključek načrtov. Rabi `npm run build` v `mcp-server/`, tekoč backend in `GYMLOG_EMAIL`/`GYMLOG_GESLO` (račun agenta z vlogo trener, ustvari ga `npm run ustvari-agenta` v backendu) ter neobvezno `GYMLOG_API_URL`. Gesla agenta nikoli ne zapiši v datoteko ali ukaz v repozitoriju. Spremembe orodij: skill `novo-mcp-orodje`.
 - Projektne MCP strežnike ob prvem zagonu odobri uporabnik (`/mcp`); agent jih ne odobri sam (npr. z `enabledMcpjsonServers`).

@@ -136,8 +136,9 @@ Ob prvem zagonu Claude Code vpraša za odobritev MCP strežnikov iz `.mcp.json` 
 | [`.claude/settings.json`](.claude/settings.json) | Dovoljenja (`allow`/`ask`/`deny`): prepoved branja `.env` in ključev, prepoved `rm -rf`, `git push --force`, `railway` …; potrditev za `git push`, `npm install`, urejanje workflowov, modelov, `deploy/`. Registrira hooke. |
 | [`.claude/hooks/varovalka.mjs`](.claude/hooks/varovalka.mjs) | PreToolUse hook: zavrne nevarne ukaze tudi v sestavljenih ukazih (`cd x && rm -rf y`). |
 | [`.claude/hooks/lint-po-urejanju.mjs`](.claude/hooks/lint-po-urejanju.mjs) | PostToolUse hook: po vsakem urejanju `.js`/`.jsx` zažene `eslint --fix` na tej datoteki, preostale napake vrne agentu. |
-| [`.claude/skills/`](.claude/skills/) | Skilli: `specifikacija` (spec → plan → tasks), `nova-api-tocka` (Express pot + supertest), `nova-stran` (React stran + Testing Library), `pisanje-adr` (predloga in skripta za številko). |
-| [`.mcp.json`](.mcp.json) | MCP strežnika `github` (PR-ji, CI; token iz `GITHUB_PERSONAL_ACCESS_TOKEN`) in `playwright` (preverjanje frontenda v brskalniku). V datoteki ni skrivnosti. |
+| [`.claude/skills/`](.claude/skills/) | Skilli: `specifikacija` (spec → plan → tasks), `nova-api-tocka` (Express pot + supertest), `nova-stran` (React stran + Testing Library), `pisanje-adr` (predloga in skripta za številko), `novo-mcp-orodje` (orodje ali vir v MCP strežniku). |
+| [`.mcp.json`](.mcp.json) | MCP strežniki `github` (PR-ji, CI; token iz `GITHUB_PERSONAL_ACCESS_TOKEN`), `playwright` (preverjanje frontenda v brskalniku) in `gymlog` (lastni strežnik, poverilnice iz `GYMLOG_EMAIL`/`GYMLOG_GESLO`). V datoteki ni skrivnosti. |
+| [`mcp-server/`](mcp-server/README.md) | Lastni MCP strežnik (TypeScript, uradni SDK), prek katerega agent uporablja aplikacijo: 6 orodij (vaje, člani, načrti – branje, sestavljanje, dodelitev, zaključek) in 2 vira (podatkovni model, knjižnica vaj). Kliče REST API z ločenim računom agenta. |
 | [`docs/specs/`](docs/specs/) | Specifikacije funkcionalnosti, razvitih z agentom (`spec.md`, `plan.md`, `tasks.md`). |
 | [`docs/`](docs/), [`docs/adr/`](docs/adr/) | Obstoječa dokumentacija in arhitekturne odločitve, na katere se sklicuje `AGENTS.md`. |
 
