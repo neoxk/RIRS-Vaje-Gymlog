@@ -156,7 +156,11 @@ describe('orodja za pisanje', () => {
 
     expect(r.isError).toBeFalsy()
     expect(klici.at(-1)).toMatchObject({ metoda: 'POST', pot: '/api/nacrti', telo: { naziv: 'Moč', dnevi } })
-    expect(JSON.parse(besedilo(r)).nacrt).toMatchObject({ id: NACRT_ID, stanje: 'osnutek' })
+    expect(JSON.parse(besedilo(r)).nacrt).toMatchObject({
+      id: NACRT_ID,
+      stanje: 'osnutek',
+      dnevi: [{ naziv: 'Dan A', vaje: [{ vajaId: VAJA_ID, serije: 4, ponovitve: 6 }] }],
+    })
   })
 
   it.each([

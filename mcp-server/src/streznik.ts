@@ -34,8 +34,9 @@ function povzetekNacrta(n: Nacrt) {
     clanId: n.clanId,
     dnevi: n.dnevi.map((d) => ({
       naziv: d.naziv,
+      // GET /api/nacrti vrne vaje z nazivi (populate), POST odgovori pa samo ID-je
       vaje: d.postavke.map((p) => ({
-        vaja: typeof p.vajaId === 'object' && p.vajaId ? p.vajaId.naziv : p.vajaId,
+        ...(typeof p.vajaId === 'object' && p.vajaId ? { vaja: p.vajaId.naziv } : { vajaId: p.vajaId }),
         serije: p.serije,
         ponovitve: p.ponovitve,
       })),
