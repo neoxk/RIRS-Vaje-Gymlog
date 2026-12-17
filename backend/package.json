@@ -9,7 +9,8 @@
     "dev": "nodemon src/server.js",
     "seed": "node src/seed.js",
     "lint": "eslint .",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "ustvari-agenta": "node src/ustvari-agenta.js"
   },
   "keywords": [],
   "author": "",
