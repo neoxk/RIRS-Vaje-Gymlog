@@ -204,4 +204,37 @@ router.post('/:id/sprejmi', requireRole('clan'), async (req, res) => {
   }
 });
 
+
+// Zaključek načrta (US-12): samo trener avtor, samo aktiven načrt. Zaključka ni mogoče razveljaviti.
+router.post('/:id/zakljuci', requireRole('trener'), async (req, res) => {
+  if (!OBJECT_ID.test(req.params.id)) {
+    return res.status(404).json({ napaka: 'Načrt ne obstaja' });
+  }
+
+  try {
+    const nacrt = await Nacrt.findById(req.params.id);
+    if (!nacrt) {
+      return res.status(404).json({ napaka: 'Načrt ne obstaja' });
+    }
+    if (!nacrt.trenerId.equals(req.user._id)) {
+      return res.status(403).json({ napaka: 'Nimate pravic za to dejanje' });
+    }
+
+    // pogoj na stanje v isti operaciji: dve hkratni zahtevi ne zaključita načrta dvakrat
+    const zakljucen = await Nacrt.findOneAndUpdate(
+      { _id: nacrt._id, stanje: 'aktiven' },
+      { stanje: 'zakljucen' },
+      { new: true }
+    );
+    if (!zakljucen) {
+      return res.status(409).json({ napaka: 'Zaključiti je mogoče samo aktiven načrt' });
+    }
+
+    return res.json(zakljucen);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ napaka: 'Napaka strežnika' });
+  }
+});
+
 module.exports = router;

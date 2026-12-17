@@ -13,7 +13,7 @@ docker start gymlog-mongo 2>/dev/null || docker run -d --name gymlog-mongo -p 12
 | Kaj | Backend (`cd backend`) | Frontend (`cd frontend`) |
 |---|---|---|
 | Namestitev | `npm ci` | `npm ci` |
-| Zagon | `cp .env.example .env && npm run seed && npm run dev` (port 3000) | `npm run dev` (port 5173, `/api` gre prek proxyja na 3000) |
+| Zagon | `cp .env.example .env && npm run seed && npm run dev` (port 3000) | `npm run dev` (port 5173, `/api` gre prek proxyja na 3000; drug port z `API_URL=http://localhost:3011 npm run dev`) |
 | Lint | `npm run lint` | `npm run lint` |
 | Testi | `npm test` (testna baza `gymlog-test`, ali `MONGODB_TEST_URI`) | `npm test` |
 | Pokritost | `npm run test:coverage` | `npm run test:coverage` |
@@ -65,7 +65,7 @@ deploy/, .github/workflows/ namestitev na Railway in CI/CD cevovod
 - **Napake API:** `400 { napaka: 'Neveljavni podatki', napake: [...] }`, `401 Niste prijavljeni`, `403`, `404 { napaka: '<Vir> ne obstaja' }`, `409` za neveljavno stanje, `500 Napaka strežnika` (v `try/catch` z `console.error`). Neveljaven ObjectId → 404.
 - **Frontend:** ES moduli, brez podpičij, enojni narekovaji, funkcijske komponente in hooki, `fetch('/api/...')` brez knjižnic. Stanja `nalaganje`, `napaka`, prazno sporočilo iz sprejemnih kriterijev dobesedno. CSS razredi so v `src/index.css` (`siroka`, `naslov-strani`, `tabela`, `vrstica`, `podnozje`, `napaka`, `gumb` ...); novih knjižnic za UI ne dodajaj.
 - **Testi:** backend `backend/tests/<vir>.test.js`, `describe('US-XX opis', ...)`, uporabi `prijavljen(vloga)` in `ustvariVaje()` iz `pomocniki.js`; baza se pred vsakim testom izprazni. Frontend `frontend/src/test/<Stran>.test.jsx`, `vi.spyOn(globalThis, 'fetch')` z `odgovor(status, telo)`. Vsak sprejemni kriterij naj ima vsaj en test.
-- **Git:** veja `feat/…`, `fix/…`, `docs/…`, `chore/…`; commiti po Conventional Commits v slovenščini (`feat: stran Napredek po vaji`). V `main` samo prek PR, ki mora imeti zelene preverbe `lint`, `build`, `test`.
+- **Git:** veja `feat/…`, `fix/…`, `docs/…`, `chore/…`; commiti po Conventional Commits v slovenščini (`feat: stran Napredek po vaji`). V `main` samo prek PR, ki mora imeti zelene preverbe `lint`, `build`, `test`. Pred commitom preveri `git diff --cached --stat`, da commit res vsebuje spremenjene datoteke (neuspešno urejanje sicer odda samo kljukico v `tasks.md`).
 
 ## Preden oddaš spremembo
 

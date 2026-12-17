@@ -92,4 +92,5 @@ Nato stran preveri še v pravi aplikaciji prek MCP `playwright`:
 3. `browser_navigate` na `http://localhost:5173/prijava`, prijava `clan@gymlog.si` / `Geslo123!` (oz. trener/admin).
 4. Elemente nasloviš s parametrom **`target`** (ref iz snapshota, npr. `e16`), ne `ref`. Snapshot je v `@playwright/mcp@0.0.86` shranjen v datoteko `page-*.yml` v izhodni mapi, odgovor vsebuje samo povezavo.
 5. Preveri sprejemne kriterije (`browser_wait_for` z besedilom), naredi `browser_take_screenshot` in preglej `browser_console_messages` z `level: 'error'`. Dve napaki 401 na `/api/auth/me` **pred** prijavo sta pričakovani.
+   Potrditveno okno (`window.confirm`) po kliku sprejmeš z `browser_handle_dialog` in `accept: true`.
 6. Na koncu ustavi oba strežnika.

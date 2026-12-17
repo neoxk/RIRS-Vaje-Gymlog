@@ -109,6 +109,27 @@ export default function Nacrti() {
     }
   }
 
+  async function onZakljuci(nacrt) {
+    if (!window.confirm(`Zaključim načrt »${nacrt.naziv}«? Zaključenega načrta ni mogoče znova aktivirati.`)) {
+      return
+    }
+    setNapake({ ...napake, [nacrt._id]: '' })
+    setSporocilo('')
+
+    try {
+      const res = await fetch(`/api/nacrti/${nacrt._id}/zakljuci`, { method: 'POST' })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.napaka || 'Načrta ni mogoče zaključiti')
+
+      setNacrti(
+        nacrti.map((n) => (n._id === nacrt._id ? { ...n, stanje: 'zakljucen' } : n))
+      )
+      setSporocilo(`Načrt »${nacrt.naziv}« je zaključen.`)
+    } catch (err) {
+      setNapake({ ...napake, [nacrt._id]: err.message })
+    }
+  }
+
   return (
     <div className="siroka">
       <div className="glava-strani">
@@ -140,6 +161,11 @@ export default function Nacrti() {
               {jeTrener && n.stanje === 'osnutek' && (
                 <button className="gumb-sek nevaren" onClick={() => onIzbrisi(n)}>
                   Izbriši
+                </button>
+              )}
+              {jeTrener && n.stanje === 'aktiven' && (
+                <button className="gumb-sek" onClick={() => onZakljuci(n)}>
+                  Zaključi
                 </button>
               )}
               {jeClan && n.stanje === 'dodeljen' && (
