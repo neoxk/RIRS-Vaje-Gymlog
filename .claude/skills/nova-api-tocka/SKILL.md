@@ -75,6 +75,8 @@ Pokrij vsaj: 401, napačna vloga 403, tuji podatki (drug član) niso vidni ali d
 
 Podatke ustvarjaj prek API-ja (`agent.post('/api/treningi')`), če obstaja, sicer neposredno z modelom (`Nacrt.create(...)`).
 
+Pri `toEqual` na odgovoru preveri, katera polja pot napolni s `populate` – npr. `GET /api/treningi/:id` vrne `nacrtId` kot `{ _id, naziv }`, ne kot niz.
+
 ## 4. Preverjanje
 
 ```
